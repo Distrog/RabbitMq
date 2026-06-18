@@ -51,4 +51,9 @@ public class ClientServiceImpl implements ClientService {
         savedClient = save(savedClient);
         return savedClient;
     }
+
+    @Override
+    public void delete(Client client) {
+        clientRepository.deleteById(client.getId());
+    }
 }

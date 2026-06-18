@@ -9,4 +9,5 @@ public interface ClientService {
     Client save(Client client);
     Client saveAndSendForApprove(Client client);
     Client saveAndSendForApproveAndWait(Client client);
+    void delete(Client client);
 }

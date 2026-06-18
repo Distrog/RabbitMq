@@ -1,2 +1,4 @@
 rootProject.name = "easyumJava"
 include 'approvalService', 'allServicesModels', 'mainService'
+
+include 'namedService'

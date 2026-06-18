@@ -27,14 +27,14 @@ public class RabbitMqListeners {
         this.rabbitMqService = rabbitMqService;
     }
 
-    @RabbitListener(queues = "new-clients-queue", ackMode = "NONE")
+    @RabbitListener(queues = "new-clients-queue", ackMode = "MANUAL")
     public void newClientsEventsQueueListener(Client client,
                                               Channel channel,
                                               @Header(AmqpHeaders.DELIVERY_TAG) long tag) throws Exception {
-        client.setVerificationStatus(getRandomStatus());
-        TimeUnit.SECONDS.sleep(10);
-        //channel.basicAck(tag, false);
-        rabbitMqService.sendClientApprovedEvent(client);
+//        client.setVerificationStatus(getRandomStatus());
+//        TimeUnit.SECONDS.sleep(10);
+        channel.basicNack(tag, false, false);
+//        rabbitMqService.sendClientApprovedEvent(client);
 
         // Для ackMode = "AUTO" и перехода в dead letter exchange
         //throw new AmqpRejectAndDontRequeueException("Ooops");
@@ -46,8 +46,10 @@ public class RabbitMqListeners {
     }
 
     @RabbitListener(queues = "dead-letter-queue")
-    public void deadLetterQueueListener(Message message) {
-        log.info("Было получено dead-сообщение: {}", message);
+    public void deadLetterQueueListener(Client client) {
+//        log.info("Было получено dead-сообщение: {}", message);
+        client.setVerificationStatus(getRandomStatus());
+        rabbitMqService.sendClientApprovedEvent(client);
     }
 
     private VerificationStatus getRandomStatus(){

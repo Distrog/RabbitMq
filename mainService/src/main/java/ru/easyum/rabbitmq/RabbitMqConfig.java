@@ -44,7 +44,7 @@ public class RabbitMqConfig {
     public Binding approvalResultsEventsQueueBinding(){
         return BindingBuilder.bind(approvalResultsEventsQueue())
                 .to(topicExchange())
-                .with("clients.approval_result");
+                .with("clients.approvalNamed_result");
     }
 
 }
